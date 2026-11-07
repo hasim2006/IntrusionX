@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ IntrusionX: Next-Gen AI-Powered Intrusion Detection System (IDS)
+# ️ IntrusionX: Next-Gen AI-Powered Intrusion Detection System (IDS)
 ### Real-Time Network Packet Inspection, Deep Learning Classification & Explainable AI (XAI)
 
 [![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -32,7 +32,7 @@
 
 </div>
 
-## 📌 Executive Summary
+## Executive Summary
 
 Modern cyber threats operate at blistering speeds, making traditional signature-based Intrusion Detection Systems (like standard Snort or Suricata rules) insufficient against zero-day exploits, mutated payloads, and polymorphic attack vectors.
 
@@ -46,32 +46,32 @@ IntrusionX provides security analysts and network administrators with a unified,
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-- **🧠 Multi-Model Deep Learning Core**:
+- ** Multi-Model Deep Learning Core**:
   - **1D-CNN (Convolutional Neural Network)**: Extracts spatial correlation and packet header feature interactions.
   - **LSTM (Long Short-Term Memory)**: Captures recurrent and sequential patterns across network flows.
   - **Transformer Encoder**: Employs multi-head self-attention mechanisms to identify long-range dependencies across complex network behaviors.
-- **📡 Wireshark & PCAP File Forensic Ingestion**:
+- ** Wireshark & PCAP File Forensic Ingestion**:
   - Full support for `.pcap`, `.pcapng`, and `.cap` capture dumps.
   - Automatic conversion from raw packet bytes into 41 standard NSL-KDD network flow metrics.
-- **🔴 Real-Time Live Network Sniffing**:
+- ** Real-Time Live Network Sniffing**:
   - Live capture on any network interface (`Ethernet`, `Wi-Fi`, or `any`).
   - Seamless Windows fallback mechanism (Layer 2 Npcap / WinPcap to Layer 3 raw sockets).
-- **🎲 Network Traffic Simulation Engine**:
+- ** Network Traffic Simulation Engine**:
   - Built-in traffic synthesizer allowing testing in restricted or sandbox environments without root/administrator privileges.
   - Generates realistic benign flows alongside synthetic port scans, SYN floods, and buffer overflow attempts.
-- **🔍 Single Flow Interactive Diagnostic Laboratory**:
+- ** Single Flow Interactive Diagnostic Laboratory**:
   - Input custom network metrics (flags, protocol, service, duration, src/dst bytes, failed logins, error rates) to receive real-time classification.
-- **💡 Explainable AI (XAI) Diagnostics**:
+- ** Explainable AI (XAI) Diagnostics**:
   - **LIME** (Local Interpretable Model-agnostic Explanations) generate readable feature contribution scorecards and HTML reports.
   - **SHAP** (SHapley Additive exPlanations) DeepExplainer computes global and local Shapley values to visualize feature impact.
-- **🔒 Forensic Cryptographic Integrity**:
+- ** Forensic Cryptographic Integrity**:
   - Integrated SHA-256 cryptographic packet hashing (`cryptography` library) ensuring immutable forensic audit trails for all analyzed streams.
 
 ---
 
-## 🏛️ System Architecture
+## ️ System Architecture
 
 ```mermaid
 flowchart TD
@@ -129,7 +129,7 @@ flowchart TD
 
 ---
 
-## 🎯 Supported Attack Categories
+## Supported Attack Categories
 
 IntrusionX is trained on the comprehensive **NSL-KDD** benchmark and categorizes network traffic into **Normal Traffic** plus **21 distinct intrusion types** spanning all 4 foundational MITRE/DoD network attack categories:
 
@@ -143,7 +143,7 @@ IntrusionX is trained on the comprehensive **NSL-KDD** benchmark and categorizes
 
 ---
 
-## 📊 Model Architectures & Benchmarks
+## Model Architectures & Benchmarks
 
 The system incorporates three distinct deep learning architectures implemented in PyTorch (`models.py`). All models were trained and benchmarked on **25,195 validation samples** from the NSL-KDD dataset:
 
@@ -151,31 +151,31 @@ The system incorporates three distinct deep learning architectures implemented i
 
 | Model Architecture | Test Accuracy | Precision (Weighted) | Recall (Weighted) | F1-Score (Weighted) | Best Suited For |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Transformer IDS** 🏆 | **78.88%** | **78.44%** | **78.88%** | **77.19%** | Complex multi-vector threats & long-range feature interactions |
+| **Transformer IDS**  | **78.88%** | **78.44%** | **78.88%** | **77.19%** | Complex multi-vector threats & long-range feature interactions |
 | **1D-CNN IDS** | **74.04%** | **73.18%** | **74.04%** | **71.92%** | High-throughput ultra-low-latency edge packet inspection |
 | **LSTM IDS** | **71.03%** | **70.70%** | **71.03%** | **67.40%** | State-driven connection sequences and session flow tracking |
 
 ### 2. Architecture Specifications
 
-#### 🔹 Transformer IDS (`TransformerIDS`)
+#### Transformer IDS (`TransformerIDS`)
 - **Input Dimension**: Variable normalized flow features ($D_{in} = 41$).
 - **Linear Embedding**: Maps input vector to $d_{\text{model}} = 64$.
 - **Attention Layer**: 2-layer `TransformerEncoder` with 4-head multi-head self-attention (`nhead=4`).
 - **Pooling & Classification**: Mean pooling over the sequence dimension followed by a linear classification head producing logits over all 22 target classes.
 
-#### 🔹 1D Convolutional IDS (`CNNIDS`)
+#### 1D Convolutional IDS (`CNNIDS`)
 - **Conv1D Layer**: 1 input channel, 32 filters, kernel size = 3.
 - **Activation & Pooling**: ReLU activation followed by MaxPool1D (kernel size = 2).
 - **Dense Layers**: Fully connected layer of 128 hidden units with ReLU dropout regularization, terminating in the 22-class output projection.
 
-#### 🔹 Long Short-Term Memory IDS (`LSTMIDS`)
+#### Long Short-Term Memory IDS (`LSTMIDS`)
 - **LSTM Recurrent Cell**: Input dimension $D_{in}$, hidden state dimension = 64, `batch_first=True`.
 - **Temporal Extraction**: Uses final hidden state $h_n[-1]$ representing sequential context.
 - **Classification Head**: Fully connected linear projection to 22 output classes.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 IntrusionX/
@@ -214,7 +214,7 @@ IntrusionX/
 
 ---
 
-## ⚙️ Quick Start & Installation
+## ️ Quick Start & Installation
 
 ### Option A: One-Click Launch (Windows)
 If you already have Python and the virtual environment set up in the directory:
@@ -266,7 +266,7 @@ pip install streamlit scapy pandas numpy scikit-learn joblib cryptography lime s
 
 ---
 
-## 🖥️ Interactive Dashboard Walkthrough
+## ️ Interactive Dashboard Walkthrough
 
 Launch the web application:
 ```bash
@@ -275,23 +275,23 @@ streamlit run ui_with_wireshark.py
 
 The user interface is split into **4 specialized operating modes**:
 
-### 1. 📁 Upload CSV Dataset
+### 1.  Upload CSV Dataset
 - Upload any network traffic batch dump in `.csv` format (e.g., `Testing_csv.csv`).
 - View interactive data preview with sortable columns.
 - Click **"Predict for Dataset"** to run batch inference through the selected neural model.
 - Automatically renders a prediction frequency bar chart showing the count of each detected attack type.
 
-### 2. 📊 Single Record Diagnostic Lab
+### 2.  Single Record Diagnostic Lab
 - Manually configure individual network connection parameters:
   - Protocol (`tcp`, `udp`, `icmp`)
   - Service (`http`, `ftp`, `smtp`, `domain_u`, `ssh`, `telnet`, etc.)
   - Connection flags (`SF`, `S0`, `REJ`, `RSTR`, etc.)
   - Byte volumes, error rates, login status, root privilege attempts.
 - Click **"Predict Single Record"** to receive an immediate verdict:
-  - 🟢 `normal` (Safe connection)
-  - 🚨 Potential Intrusion (e.g., `neptune`, `smurf`, `portsweep`, `buffer_overflow`).
+  - `normal` (Safe connection)
+  - Potential Intrusion (e.g., `neptune`, `smurf`, `portsweep`, `buffer_overflow`).
 
-### 3. 🔴 Live Network Capture & Simulation
+### 3.  Live Network Capture & Simulation
 - **Live Interface Mode**:
   - Select your active network adapter (`Wi-Fi`, `Ethernet`, or `any`).
   - Set capture duration (1 to 60 seconds).
@@ -302,7 +302,7 @@ The user interface is split into **4 specialized operating modes**:
 - **Threat Detection**:
   - Click **"Analyze Captured Traffic"** to generate an instant threat alert breakdown and frequency distribution chart.
 
-### 4. 📄 PCAP File Analysis
+### 4.  PCAP File Analysis
 - Upload standard packet captures generated by **Wireshark**, **tcpdump**, or **TShark** (`.pcap`, `.pcapng`, `.cap`).
 - Extracts flow attributes from raw frames and runs neural model inference.
 - Provides executive KPIs:
@@ -314,7 +314,7 @@ The user interface is split into **4 specialized operating modes**:
 
 ---
 
-## 🧪 CLI & Training Pipeline
+## CLI & Training Pipeline
 
 ### 1. Training Custom Models
 You can retrain any model architecture from scratch using `main.py`:
@@ -346,7 +346,7 @@ This tests checkpoint loading for all three models and runs inference on `data/T
 
 ---
 
-## 🔬 Explainable AI (XAI) Deep-Dive
+## Explainable AI (XAI) Deep-Dive
 
 Traditional black-box machine learning models are unacceptable in high-stakes security operations where SecOps teams must justify firewall blocks or incident escalation.
 
@@ -361,7 +361,7 @@ Traditional black-box machine learning models are unacceptable in high-stakes se
 
 ---
 
-## 🔧 Troubleshooting & FAQs
+## Troubleshooting & FAQs
 
 ### Q1: `Scapy_Exception: WinPcap/Npcap is not installed`
 - **Fix**: Download and install **[Npcap](https://nmap.org/npcap/)**. During installation, make sure to check **"Install Npcap in WinPcap API-compatible Mode"**. Alternatively, use the built-in **Traffic Simulation Mode** or analyze offline PCAP files.
@@ -375,7 +375,7 @@ Traditional black-box machine learning models are unacceptable in high-stakes se
 
 ---
 
-## 📦 Dataset Information & Download Links
+## Dataset Information & Download Links
 
 The models in this project were trained and validated on the **NSL-KDD Dataset**, the universally recognized benchmark for intrusion detection systems created by the **Canadian Institute for Cybersecurity (CIC)** at the **University of New Brunswick (UNB)**.
 
@@ -385,14 +385,14 @@ NSL-KDD resolves the fundamental statistical shortcomings of the legacy KDD Cup 
 - **Balanced Difficulty**: Samples are selected based on inverse classification difficulty percentages from multiple learning algorithms, producing realistic performance metrics.
 - **Standardized 41 Network Flow Attributes**: Categorized into 9 basic features, 13 content features, 9 time-based traffic features, and 10 host-based traffic features.
 
-### 🔗 Official Dataset Sources & Download Links
+### Official Dataset Sources & Download Links
 
 | Resource | Description | Official URL / Access Link |
 | :--- | :--- | :--- |
-| **Official UNB Dataset Portal** | Official NSL-KDD dataset repository hosted by the Canadian Institute for Cybersecurity | 🌐 **[https://www.unb.ca/cic/datasets/nsl.html](https://www.unb.ca/cic/datasets/nsl.html)** |
-| **Kaggle NSL-KDD Repository** | Pre-packaged CSV / TXT format on Kaggle | 🌐 **[https://www.kaggle.com/datasets/hassan06/nslkdd](https://www.kaggle.com/datasets/hassan06/nslkdd)** |
-| **Kaggle Network IDS Dataset** | Alternative cleaned mirror with split sets | 🌐 **[https://www.kaggle.com/datasets/sampadab17/network-intrusion-detection](https://www.kaggle.com/datasets/sampadab17/network-intrusion-detection)** |
-| **Legacy KDD Cup 1999 Reference** | Historical DARPA/KDD Cup repository at UCI Machine Learning Repository | 🌐 **[https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data](https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data)** |
+| **Official UNB Dataset Portal** | Official NSL-KDD dataset repository hosted by the Canadian Institute for Cybersecurity |  **[https://www.unb.ca/cic/datasets/nsl.html](https://www.unb.ca/cic/datasets/nsl.html)** |
+| **Kaggle NSL-KDD Repository** | Pre-packaged CSV / TXT format on Kaggle |  **[https://www.kaggle.com/datasets/hassan06/nslkdd](https://www.kaggle.com/datasets/hassan06/nslkdd)** |
+| **Kaggle Network IDS Dataset** | Alternative cleaned mirror with split sets |  **[https://www.kaggle.com/datasets/sampadab17/network-intrusion-detection](https://www.kaggle.com/datasets/sampadab17/network-intrusion-detection)** |
+| **Legacy KDD Cup 1999 Reference** | Historical DARPA/KDD Cup repository at UCI Machine Learning Repository |  **[https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data](https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data)** |
 
 ### Dataset Attribution & Citation
 If you use this dataset or project in your research, please cite:
@@ -409,7 +409,7 @@ If you use this dataset or project in your research, please cite:
 
 ---
 
-## 👥 Authors & Acknowledgments
+## Authors & Acknowledgments
 
 - **Core Framework & Model Engineering**: Built with PyTorch, Scapy, and Streamlit.
 - **Dataset Authors**: Canadian Institute for Cybersecurity (CIC), University of New Brunswick (UNB).
@@ -418,5 +418,5 @@ If you use this dataset or project in your research, please cite:
 ---
 
 <div align="center">
-  <b>⭐ If you find IntrusionX useful for your cybersecurity research, please consider starring this repository! ⭐</b>
+  <b> If you find IntrusionX useful for your cybersecurity research, please consider starring this repository! </b>
 </div>
