@@ -31,7 +31,7 @@ def load_model(model_type, model_path, device):
             if os.path.exists(c):
                 model_path = c
                 break
-    checkpoint = torch.load(model_path, map_location=device, weights_only=False)
+    checkpoint = torch.load(model_path, map_location=device, weights_only=True)
     
     # Read the saved model parameters
     num_classes = checkpoint["num_classes"]

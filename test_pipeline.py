@@ -15,7 +15,7 @@ for m in ['CNN', 'LSTM', 'Transformer']:
     ckpt_path = os.path.join(base_dir, "saved_models", f"saved_model_{m}.pt")
     if not os.path.exists(ckpt_path):
         ckpt_path = os.path.join(base_dir, f"saved_model_{m}.pt")
-    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=True)
     input_dim = ckpt["input_dim"]
     num_classes = ckpt["num_classes"]
     print(f"[{m}] input_dim: {input_dim}, num_classes: {num_classes}")
